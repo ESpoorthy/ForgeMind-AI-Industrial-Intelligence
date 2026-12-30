@@ -14,7 +14,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ── Linear-inspired CSS ───────────────────────────────────────────────────────
+# ── ForgeMind Enterprise V3 visual system ────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
@@ -187,30 +187,56 @@ hr { border: none; border-top: 1px solid #1e1e24 !important; margin: 1.2rem 0 !i
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #0f0f11; }
 ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 3px; }
+
+/* Enterprise V3: restrained cyan / sapphire / violet on layered midnight surfaces. */
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"], .main .block-container {
+    background: radial-gradient(ellipse at 84% 0%,rgba(34,211,238,.09),transparent 30%),
+                radial-gradient(ellipse at 10% 12%,rgba(139,92,246,.08),transparent 29%),
+                #080e1d !important;
+    color:#f8fafc !important; font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif !important;
+}
+.block-container{max-width:1580px!important;padding:1.55rem 2rem 3.5rem!important}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#0c1427,#080e1d)!important;border-right:1px solid #1d2943!important}
+[data-testid="stTabs"] [role="tablist"]{gap:6px!important;border-bottom:1px solid #23304c!important;padding-bottom:8px!important}
+[data-testid="stTabs"] button[role="tab"]{border:1px solid transparent!important;border-radius:9px!important;padding:9px 14px!important;color:#a8b8d0!important;font-weight:600!important}
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"]{color:#a5f3fc!important;border:1px solid #235063!important;background:linear-gradient(125deg,rgba(34,211,238,.14),rgba(59,130,246,.12),rgba(139,92,246,.12))!important}
+.stat-card{background:linear-gradient(145deg,#16213a,#111a30)!important;border:1px solid #283653!important;border-radius:16px!important;padding:18px 20px!important;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.stat-card::before{height:2px!important;background:linear-gradient(90deg,transparent,#22d3ee,#3b82f6,#8b5cf6,transparent)!important}
+.stat-val{font:600 1.7rem 'IBM Plex Mono',monospace!important;color:#f8fafc!important;letter-spacing:-.04em!important}
+.stat-lbl{font:600 .72rem Inter,sans-serif!important;color:#a8b8d0!important;letter-spacing:.07em!important}
+.stat-sub{color:#889ab6!important;font-size:.76rem!important}
+.section-label{font:600 1rem Inter,sans-serif!important;color:#e7edfb!important;text-transform:none!important;letter-spacing:-.01em!important;border-color:#26334f!important}
+.alert-row{border-color:#283653!important;background:linear-gradient(120deg,#151f36,#111a2e)!important;border-radius:13px!important}
+[data-testid="stMetric"]{background:linear-gradient(145deg,#18243d,#111a30)!important;border:1px solid #283653!important;border-radius:13px!important}
+.stButton>button,.stDownloadButton>button{background:linear-gradient(115deg,#22d3ee,#3b82f6 60%,#8b5cf6)!important;border:0!important;border-radius:10px!important;color:#050811!important;font-weight:700!important;box-shadow:0 8px 24px rgba(59,130,246,.2)}
+[data-testid="stSelectbox"]>div>div,[data-testid="stMultiSelect"]>div>div{background:#131d33!important;border:1px solid #2b3957!important;border-radius:10px!important}
+[data-testid="stDataFrame"]{border:1px solid #283653!important;border-radius:13px!important;overflow:hidden!important}
+hr{border-top-color:#25324d!important}
 </style>
 """, unsafe_allow_html=True)
 
 # ── Chart theme ──────────────────────────────────────────────────────────────
-BG      = "#0f0f11"
-PAPER   = "#13131a"
-GRID    = "#1e1e24"
-TICK    = "#6b6b7b"
-ACCENT  = "#7c5cfc"
-RED     = "#e5534b"
-ORANGE  = "#cc8833"
-YELLOW  = "#ae8b2e"
-GREEN   = "#3fb950"
-BLUE    = "#4a9eff"
+BG      = "#080e1d"
+PAPER   = "#131d33"
+GRID    = "#26334f"
+TICK    = "#a8b8d0"
+ACCENT  = "#22d3ee"
+RED     = "#fb7185"
+ORANGE  = "#fbbf24"
+YELLOW  = "#fbbf24"
+GREEN   = "#34d399"
+BLUE    = "#3b82f6"
+VIOLET  = "#8b5cf6"
 
 def _theme(fig, height=360, margin=None):
     m = margin or dict(l=16, r=16, t=36, b=16)
     fig.update_layout(
         paper_bgcolor=PAPER, plot_bgcolor=BG,
-        font=dict(family="Inter, sans-serif", color=TICK, size=11),
+        font=dict(family="Inter, sans-serif", color=TICK, size=12),
         height=height, margin=m,
         legend=dict(bgcolor=PAPER, bordercolor=GRID, borderwidth=1,
                     font=dict(size=10, color=TICK)),
-        title_font=dict(size=12, color="#9898a6", family="Inter, sans-serif"),
+        title_font=dict(size=15, color="#e7edfb", family="Inter, sans-serif"),
         coloraxis_colorbar=dict(tickfont=dict(color=TICK), title_font=dict(color=TICK)),
     )
     fig.update_xaxes(gridcolor=GRID, zerolinecolor=GRID,
