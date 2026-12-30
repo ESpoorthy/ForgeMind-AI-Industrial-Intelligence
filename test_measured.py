@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
-from engine.measured import TARGETS, load
+from engine.measured import TARGETS, evaluate, load
 
 
 class TestMeasured(unittest.TestCase):
@@ -25,6 +25,8 @@ class TestMeasured(unittest.TestCase):
             for task in tasks:
                 app.sidebar.selectbox[1].set_value(task).run()
                 self.assertFalse(app.exception or app.error)
-                self.assertEqual(app.title[0].value, tasks[task])
-                self.assertEqual(set(app.dataframe[-1].value.split), {"validation"})
-                self.assertTrue(app.dataframe[-1].value.prediction.notna().all())
+                self.assertEqual(app.title[0].value, "Industrial intelligence")
+                val, _, _ = evaluate(name, task)
+                self.assertTrue(val.prediction.notna().all())
+                self.assertEqual(set(val.split), {"validation"})
+                self.assertIn(tasks[task], " ".join(c.value for c in app.caption))
