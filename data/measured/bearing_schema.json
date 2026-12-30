@@ -1,0 +1,27 @@
+{
+  "features": [
+    "rpm",
+    "load_n",
+    "horizontal_rms_g",
+    "horizontal_abs_peak_g",
+    "horizontal_std_g",
+    "horizontal_peak_to_peak_g",
+    "horizontal_crest_factor",
+    "horizontal_kurtosis",
+    "vertical_rms_g",
+    "vertical_abs_peak_g",
+    "vertical_std_g",
+    "vertical_peak_to_peak_g",
+    "vertical_crest_factor",
+    "vertical_kurtosis"
+  ],
+  "labels": [
+    "nominal_seconds_to_last"
+  ],
+  "rows": 7534,
+  "split_counts": {
+    "train": 5866,
+    "validation": 871,
+    "test": 797
+  }
+}

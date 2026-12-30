@@ -9,15 +9,12 @@ Improvements over v1:
   - Severity trend column: STABLE / WORSENING / CRITICAL_ESCALATION derived
     from health_score trajectory
   - Covers all 7 sensors (humidity, rpm, oil_temp added to rule set)
-  - Richer maintenance history: 12 action templates, realistic technician
-    notes, parts replaced, and cost entries
 """
 
 from __future__ import annotations
 
 import pandas as pd
 import numpy as np
-from datetime import datetime, timedelta
 
 # ---------------------------------------------------------------------------
 # Extended rule set
@@ -291,71 +288,3 @@ def add_recommendations(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# ---------------------------------------------------------------------------
-# Richer maintenance history simulation
-# ---------------------------------------------------------------------------
-_HISTORY_ACTIONS: list[dict] = [
-    {"action": "Bearing replacement",               "parts": "SKF 6308-2RS bearings (×2)",        "cost_range": (350, 900)},
-    {"action": "Coolant flush and system refill",   "parts": "Coolant concentrate 20 L",           "cost_range": (120, 350)},
-    {"action": "Pressure valve recalibration",      "parts": "Seal kit, pressure gauge",           "cost_range": (80, 280)},
-    {"action": "Motor drive firmware update",       "parts": "None (software only)",               "cost_range": (0, 80)},
-    {"action": "Full preventive maintenance",       "parts": "Filter set, oil, belts, seals",      "cost_range": (600, 1800)},
-    {"action": "Hydraulic seal replacement",        "parts": "O-ring kit, hydraulic seals",        "cost_range": (200, 550)},
-    {"action": "Thermal paste re-application",      "parts": "High-temp thermal compound",         "cost_range": (40, 120)},
-    {"action": "Shaft alignment correction",        "parts": "Alignment shims",                    "cost_range": (180, 450)},
-    {"action": "Lubrication service",               "parts": "ISO VG 46 oil 5 L, grease cartridge","cost_range": (90, 220)},
-    {"action": "VFD parameter re-tuning",           "parts": "None (adjustment only)",             "cost_range": (0, 150)},
-    {"action": "Sensor calibration",                "parts": "Calibration cert, reference gauge",  "cost_range": (60, 180)},
-    {"action": "Humidity enclosure treatment",      "parts": "Desiccant packs, sealant",           "cost_range": (50, 160)},
-]
-
-_TECHNICIAN_NAMES = [f"Tech-{i:02d}" for i in range(1, 15)]
-
-_NOTES_TEMPLATES = [
-    "Found excessive wear; replaced and torqued to spec.",
-    "System flushed; no further anomalies detected post-service.",
-    "Calibrated; readings within ±0.5 % of reference.",
-    "Firmware applied; drive now stable at full load.",
-    "All service items completed per OEM schedule.",
-    "Leak source identified at fitting; repaired and pressure-tested.",
-    "Component re-seated; thermal imaging confirmed improvement.",
-    "Laser-aligned to within 0.02 mm tolerance.",
-    "Oil analysis sent to lab for particle count verification.",
-    "Parameter set P1.04 adjusted; no over-speed recurrence.",
-    "Three sensors calibrated; two replaced due to drift > 3 %.",
-    "Enclosure resealed; IP65 integrity verified post-repair.",
-]
-
-
-def simulate_maintenance_history(machine_id: str, n: int = 8) -> pd.DataFrame:
-    """
-    Generate a realistic maintenance history log for a given machine.
-    Includes action, parts replaced, technician, duration, cost, and notes.
-    """
-    rng    = np.random.default_rng(int(machine_id.split("-")[-1]) * 7)
-    base   = datetime(2026, 1, 1)
-    records = []
-
-    for i in range(n):
-        days_ago   = int(rng.integers(7, max(8, 200 - i * 22)))
-        performed  = base - timedelta(days=days_ago)
-        action_rec = _HISTORY_ACTIONS[int(rng.integers(0, len(_HISTORY_ACTIONS)))]
-        cost_lo, cost_hi = action_rec["cost_range"]
-        cost       = int(rng.integers(cost_lo, max(cost_lo + 1, cost_hi)))
-        duration   = float(rng.choice([0.5, 1.0, 2.0, 4.0, 8.0]))
-        tech       = str(rng.choice(_TECHNICIAN_NAMES))
-        note       = str(rng.choice(_NOTES_TEMPLATES))
-
-        records.append({
-            "Date":           performed.strftime("%Y-%m-%d"),
-            "Machine":        machine_id,
-            "Action":         action_rec["action"],
-            "Parts Replaced": action_rec["parts"],
-            "Technician":     tech,
-            "Duration (hr)":  duration,
-            "Cost (USD)":     cost,
-            "Notes":          note,
-            "Status":         "Completed",
-        })
-
-    return pd.DataFrame(records).sort_values("Date", ascending=False).reset_index(drop=True)

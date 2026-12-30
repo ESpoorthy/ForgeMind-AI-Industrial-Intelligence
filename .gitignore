@@ -30,3 +30,8 @@ data/sensor_data.csv
 # OS
 .DS_Store
 Thumbs.db
+
+# Local rebuild inputs and auxiliary results
+data/measured/*.zip
+data/measured/hydraulic_seconds.parquet
+data/measured/validation.json
