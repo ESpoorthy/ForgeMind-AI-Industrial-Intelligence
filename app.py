@@ -267,7 +267,9 @@ def predictions(name, target):
 sources = {"pump": "SKAB · Pump valves", "hydraulic": "ZeMA · Hydraulics",
            "bearings": "PRONOSTIA · Bearings"}
 with st.sidebar:
-    st.title("ForgeMind AI")
+    st.markdown("""<div class='fm-brand'><div class='fm-brand-mark'>F</div>
+    <div><div class='fm-brand-name'>FORGEMIND AI</div>
+    <div class='fm-brand-sub'>MEASURED INTELLIGENCE · V3</div></div></div>""", unsafe_allow_html=True)
     name = st.selectbox("Measured dataset", list(sources), format_func=sources.get)
     target = st.selectbox("Model target", list(TARGETS[name]), format_func=TARGETS[name].get)
     st.caption("Historical test rig measurements. All metrics use validation data. "
@@ -281,6 +283,7 @@ except (OSError, ValueError, KeyError) as exc:
     st.error(f"Measured data unavailable. Check data/measured and SHA256SUMS. {exc}")
     st.stop()
 
+st.markdown("<div class='fm-eyebrow'>EXPERIMENTAL DATASET · VALIDATION PARTITION</div>", unsafe_allow_html=True)
 st.title(TARGETS[name][target])
 regression = name == "bearings"
 actual, predicted = val[target], val.prediction
@@ -314,13 +317,21 @@ with signals:
         view[x] = pd.to_datetime(view[x])
         st.caption("Recorded timestamps. Gaps longer than a second are flagged in the export.")
     channel = st.selectbox("Sensor feature", features, index=2 if regression else 0)
-    for columns, title in [([channel], "Measured signal"), ([target, "prediction"], "Reference and prediction")]:
-        section(title)
-        fig = px.scatter(view, x=x, y=columns, color_discrete_sequence=[BLUE, ORANGE])
-        fig.update_traces(marker_size=4)
-        fig.update_layout(yaxis_title=channel if len(columns) == 1 else TARGETS[name][target],
-                          legend_title_text="")
-        st.plotly_chart(_theme(fig, height=300))
+    section("Measured signal · recorded samples")
+    fig = px.line(view, x=x, y=channel, markers=True,
+                  color_discrete_sequence=[ACCENT], render_mode="webgl")
+    fig.update_traces(line=dict(width=2), marker=dict(size=4), name="Measured")
+    fig.update_layout(xaxis_title=x.replace("_", " ").title(), yaxis_title=channel.replace("_", " ").title(),
+                      showlegend=False, hovermode="x unified")
+    st.plotly_chart(_theme(fig, height=360), use_container_width=True)
+
+    section("Reference and model prediction · validation only")
+    fig = px.line(view, x=x, y=[target, "prediction"], markers=True,
+                  color_discrete_sequence=[BLUE, VIOLET], render_mode="webgl")
+    fig.update_traces(line=dict(width=1.8), marker=dict(size=3))
+    fig.update_layout(xaxis_title=x.replace("_", " ").title(), yaxis_title=TARGETS[name][target],
+                      legend_title_text="", hovermode="x unified")
+    st.plotly_chart(_theme(fig, height=360), use_container_width=True)
 with review:
     detail = val.copy()
     if regression:
