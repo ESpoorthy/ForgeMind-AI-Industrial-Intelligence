@@ -1,0 +1,124 @@
+{
+  "pump": {
+    "features": [
+      "accel1_rms_g",
+      "accel2_rms_g",
+      "current_a",
+      "pressure_bar",
+      "motor_c",
+      "fluid_c",
+      "voltage_v",
+      "flow_rms_l_min"
+    ],
+    "labels": [
+      "anomaly",
+      "changepoint"
+    ],
+    "rows": 22472,
+    "split_counts": {
+      "train": 13492,
+      "validation": 4556,
+      "test": 4424
+    },
+    "missing": 0
+  },
+  "hydraulic": {
+    "features": [
+      "ps1_bar_mean",
+      "ps1_bar_std",
+      "ps1_bar_min",
+      "ps1_bar_max",
+      "ps2_bar_mean",
+      "ps2_bar_std",
+      "ps2_bar_min",
+      "ps2_bar_max",
+      "ps3_bar_mean",
+      "ps3_bar_std",
+      "ps3_bar_min",
+      "ps3_bar_max",
+      "ps4_bar_mean",
+      "ps4_bar_std",
+      "ps4_bar_min",
+      "ps4_bar_max",
+      "ps5_bar_mean",
+      "ps5_bar_std",
+      "ps5_bar_min",
+      "ps5_bar_max",
+      "ps6_bar_mean",
+      "ps6_bar_std",
+      "ps6_bar_min",
+      "ps6_bar_max",
+      "eps1_w_mean",
+      "eps1_w_std",
+      "eps1_w_min",
+      "eps1_w_max",
+      "fs1_l_min_mean",
+      "fs1_l_min_std",
+      "fs1_l_min_min",
+      "fs1_l_min_max",
+      "fs2_l_min_mean",
+      "fs2_l_min_std",
+      "fs2_l_min_min",
+      "fs2_l_min_max",
+      "ts1_c_mean",
+      "ts1_c_std",
+      "ts1_c_min",
+      "ts1_c_max",
+      "ts2_c_mean",
+      "ts2_c_std",
+      "ts2_c_min",
+      "ts2_c_max",
+      "ts3_c_mean",
+      "ts3_c_std",
+      "ts3_c_min",
+      "ts3_c_max",
+      "ts4_c_mean",
+      "ts4_c_std",
+      "ts4_c_min",
+      "ts4_c_max",
+      "vs1_mm_s_mean",
+      "vs1_mm_s_std",
+      "vs1_mm_s_min",
+      "vs1_mm_s_max"
+    ],
+    "labels": [
+      "cooler_pct",
+      "valve_pct",
+      "leakage_grade",
+      "accumulator_bar"
+    ],
+    "rows": 2205,
+    "split_counts": {
+      "train": 1308,
+      "validation": 452,
+      "test": 445
+    },
+    "missing": 0
+  },
+  "hydraulic_seconds": {
+    "features": [
+      "ps1_bar",
+      "ps2_bar",
+      "ps3_bar",
+      "ps4_bar",
+      "ps5_bar",
+      "ps6_bar",
+      "eps1_w",
+      "fs1_l_min",
+      "fs2_l_min",
+      "ts1_c",
+      "ts2_c",
+      "ts3_c",
+      "ts4_c",
+      "vs1_mm_s"
+    ],
+    "labels": [],
+    "rows": 132300,
+    "split_counts": {
+      "train": 78480,
+      "validation": 27120,
+      "test": 26700
+    },
+    "missing": 0
+  }
+}
