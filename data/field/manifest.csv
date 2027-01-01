@@ -1,0 +1,29 @@
+archive,file,bytes,sha256,source
+ForgeMind-EDP-Field-Logs.zip,Combined-Failure-Logbook-2016-2017.xlsx,6054,4fa7d7761bc6a7b09794a7c7ef8d73bcbf5edcd77cfb04ecc8470dd546640ee2,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,README.md,1603,5a44592500ec46780a8232b995e1ffed39aa3335e3fafdb38aeda7541bd786fa,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,T01_F99.xlsx,20824770,6bc53a294093e70a2a1dc1a95376a9fd56c7635e0ef5d36a2d2f95d43757c452,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,T06_F99.xlsx,20516149,6f372493c862ed1998b9acea25b41007495a1bf14830c246c5a0977a081deba7,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,T07_F99.xlsx,20985035,f29a0366dfc59c99bcaa3efd9905dca2e160fbd023d2239555ff0f2b8deca6f6,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,T11_F99.xlsx,22439798,7b3940e34d48bfe513af6c6cd4ec034ea49d2ac740c8e4c26b095165b5c890f2,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,Wind Turbines Logs 2017.xlsx,3392271,ea55cacb94a930e927acb190909142a7df7ea544109ca986e34e4df9d9356271,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,Wind-Turbines-Logs-2016.xlsx,3049798,297dc37961aa2ece795f652bfeebe4ac6d47d0d21c6fe8f7a647228763ae3868,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-EDP-Field-Logs.zip,files.csv,707,5134dc5ec90532b97bc3e7631ae713059567bdb60c60f2ac0c0126138e3d8fd2,https://doi.org/10.17632/zjxjnjp3xs.2
+ForgeMind-Industrial-Field-Data.zip,README.md,7936,61cbc34e0b0bb2a1ef78c0281dbc423408f99801d85fd94c4d90c2a8258fbba9,ForgeMind documentation
+ForgeMind-Industrial-Field-Data.zip,arab_potash/CFG_42_EDS_Data (1).xlsx,33538586,09df73eb0d8f6956affd2e7553c3022d7c6269fcd864d3dca01512572e559370,https://doi.org/10.5281/zenodo.17885723
+ForgeMind-Industrial-Field-Data.zip,arab_potash/CFG_42_EDS_Data-_1_.csv,41458586,a7d8b681ab40f2dc1c36db1715dd73d1e990aa0d6f95a7a271e010f654a6d73b,https://doi.org/10.5281/zenodo.17885723
+ForgeMind-Industrial-Field-Data.zip,arab_potash/README_metadata (1).txt,2209,c7257f20fdcc18b7ef8c3e1e30d60ff239efe75a639f3e11afd52f3f00509cbd,https://doi.org/10.5281/zenodo.17885723
+ForgeMind-Industrial-Field-Data.zip,brick_plant/DowntimeDataset.csv,91259,4664bc533007cf3058759da9540b80280f681a4c71f75c703b8e7385c208950e,https://doi.org/10.5281/zenodo.17855209
+ForgeMind-Industrial-Field-Data.zip,brick_plant/DowntimeDataset_afterLSS.csv,3131020,0a0c152992118d31a68fb5e927a44ef98a7736b6bd6a871d0d5eeb16909fba07,https://doi.org/10.5281/zenodo.17855209
+ForgeMind-Industrial-Field-Data.zip,brick_plant/README.md,8185,feaf0fd26ad236de5d258ab3e44d600456213ab9a2bf23c44a3644defd753195,https://doi.org/10.5281/zenodo.17855209
+ForgeMind-Industrial-Field-Data.zip,excavators/Nestor-LICENSE.rst,2641,f716e504ea6f2da26f8a426b6d5cad4209f2fc06afb770d4dcab9942b14be1e0,https://github.com/usnistgov/nestor/tree/v0.3
+ForgeMind-Industrial-Field-Data.zip,excavators/excavators.csv,286541,9f788e2ef393e9f98595b4dfa40c3b75e5f4b4ec8e91d44fcfb6c4302a34890e,https://github.com/usnistgov/nestor/tree/v0.3
+ForgeMind-Industrial-Field-Data.zip,hydraulic_press/PT_Elang_Jagad_component_downtime.csv,191,92feedf4aeb6acdba04276bf7ec3f639ddb5ff46ef11421a1fbfa1062240ef23,https://doi.org/10.30813/jiems.v16i2.4760
+ForgeMind-Industrial-Field-Data.zip,hydraulic_press/PT_Elang_Jagad_pump_events.csv,163,e954d8551f984d025f903ca72a48109e311b083aa9f4980b508196519a485c95,https://doi.org/10.30813/jiems.v16i2.4760
+ForgeMind-Industrial-Field-Data.zip,hydraulic_press/TRIAL_SET_4_H2ts.xlsx,13825,4dcd392ced41a46dd9491fe614bc596bc353fb1058c4a29734d6fd2b4de9bdc1,https://doi.org/10.5281/zenodo.19001598
+ForgeMind-Industrial-Field-Data.zip,incidents/BARPI_source_links.csv,2498,8625cf3b0b50076834916b28d56b9c30b86aa0fe7a6667ce50a23c92ca2e6abb,https://www.data.gouv.fr/datasets/mise-a-disposition-de-lintegralite-de-la-base-aria-analyse-recherche-et-information-sur-les-accidents-du-barpi
+ForgeMind-Industrial-Field-Data.zip,incidents/India_reactor_case_references.csv,915,64b10982bcccd937213470f9a0149971fe90245bdcd47c53014b0eb962fa366f,https://www.greentribunal.gov.in/
+ForgeMind-Industrial-Field-Data.zip,manifest.csv,2677,de8e53dc9a50b573b61fcca84bb2a3def4c51e3e4c5bb8d27ba48caf2b559cf5,ForgeMind documentation
+ForgeMind-Industrial-Field-Data.zip,packaging/alarms.csv,13180280,53bd4414a6fb5b6875a9535f1be622dfb2dfba69de407d071a52d0d304160d1a,https://doi.org/10.17632/4nhx2x67cd.1
+ForgeMind-Industrial-Field-Data.zip,packaging/publisher_readme.md,9696,1cec86dc414a0ad8b040539f1ed774211257eab5558812dc195621b3937fce93,https://doi.org/10.17632/4nhx2x67cd.1
+ForgeMind-Industrial-Field-Data.zip,poland/scada_offshore_wind_turbine_poland.csv,510562,fbefaa7af6ece67043e149a6d97012328e72a3759b30391a73c7db2bf0b820da,https://doi.org/10.17632/3sys4562ny.2
+ForgeMind-Industrial-Field-Data.zip,portugal_other/Combined-MetMast-SCADA-2016-2017.xlsx,13577197,7f3362e88f52f248fc5a7bbb42573daf0baffad929b996299bfeabc58738783d,https://doi.org/10.17632/zjxjnjp3xs.2

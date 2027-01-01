@@ -8,6 +8,10 @@ Explore historical measurements from controlled equipment tests. The Streamlit d
 | [ZeMA hydraulics](data/measured/README.md) | 2,205 cycles | Cooler, valve, leakage or accumulator condition | Joint component configuration |
 | [PRONOSTIA bearings](data/measured/BEARINGS.md) | 7,534 snapshots | Nominal seconds to the final snapshot | Bearing |
 
+## Field records
+
+The [industrial field collection](data/field/README.md) includes independent equipment telemetry, maintenance expenses, stoppage logs and incident references. Rebuild both original ZIPs offline with `python data/field/restore.py`. These records are separate from the three dashboard training tables.
+
 ## Run locally
 
 Use Python 3.12 from the repository root.

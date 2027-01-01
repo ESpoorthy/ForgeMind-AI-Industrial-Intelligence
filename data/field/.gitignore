@@ -1,0 +1,4 @@
+/local/
+accidents-tous-req10905.csv
+*.zip
+!manifest.csv
